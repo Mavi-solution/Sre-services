@@ -1,60 +1,13 @@
 import React from 'react';
+import { products } from '../data/products';
 
 interface ProductsSectionProps {
   onContactClick: () => void;
 }
 
-// TODO before launch: confirm product descriptions and add live links (url) for each app.
-const products = [
-  {
-    id: 'romtally',
-    name: 'Travel & Tally',
-    sub: 'RomTally App',
-    icon: 'fa-solid fa-plane-departure',
-    accent: 'from-[#FACC15] to-[#F97316]',
-    tagline: 'Plan trips and keep every shared expense tallied.',
-    features: [
-      'Plan trips with your group in one place',
-      'Track shared expenses as you go',
-      'See who owes what and settle up easily',
-    ],
-    url: '',
-  },
-  {
-    id: 'kanvo',
-    name: 'Kanvo',
-    sub: 'Task board · Notes · Sticky wall',
-    icon: 'fa-solid fa-table-columns',
-    accent: 'from-[#42E695] to-[#3BB2B8]',
-    tagline: 'A Jira-style board, notepad and sticky-note wall for every team.',
-    features: [
-      'Drag-and-drop task board with priorities, assignees and due dates',
-      'Shared notepad and sticky-note walls for each team',
-      'Branded sign-in per organisation, secured with email codes',
-      'Works for companies, schools, startups and travel groups',
-    ],
-    url: '',
-  },
-  {
-    id: 'timora',
-    name: 'Timora',
-    sub: 'Timesheet & time tracking',
-    icon: 'fa-solid fa-clock',
-    accent: 'from-[#2E7CF6] to-[#6366F1]',
-    tagline: 'Log hours, track projects and approve timesheets.',
-    features: [
-      'Quick daily and weekly time entry',
-      'Track hours by project and task',
-      'Simple manager review and approval',
-    ],
-    url: '',
-  },
-];
-
 export const ProductsSection: React.FC<ProductsSectionProps> = ({ onContactClick }) => {
   const scrollToCards = () => {
-    const el = document.getElementById('product-cards');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.location.hash = '#products';
   };
 
   return (

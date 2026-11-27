@@ -16,23 +16,27 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onBack }) => {
   const content = {
     privacy: {
       title: 'Privacy Policy',
-      lastUpdated: 'February 27, 2026',
+      lastUpdated: 'November 27, 2026',
       icon: <Shield className="w-12 h-12 text-blue-600" />,
       sections: [
         {
           heading: '1. Information We Collect',
-          text: 'We collect only the information you voluntarily provide through our contact form and chatbot, including your name, contact details, service requirements, and any additional details you choose to share This information is collected strictly to understand your needs and respond effectively to your requests.'
+          text: 'We collect the information you voluntarily provide through our contact form and chatbot, including your name, contact details, service requirements, and any additional details you choose to share. This information is collected to understand your needs and respond effectively to your requests.'
         },
         {
-          heading: '2. How We Use Your Information',
+          heading: '2. Website Analytics',
+          text: 'Only if you click "Accept" on our consent banner, we record which pages you visit, the website or campaign that referred you, your device and browser type, and your approximate location (country, region and city) estimated from your IP address. We do not store your IP address itself. A random identifier is kept in your browser so repeat visits can be counted. If you later send us the contact form or use the chatbot, we link those visits to the details you gave us so our team can understand which services you are interested in. If you click "Decline", no analytics are collected. You can change your choice at any time by clearing this site\'s data in your browser, and you can ask us to delete your data by emailing support@mavisolution.com.'
+        },
+        {
+          heading: '3. How We Use Your Information',
           text: 'We use your information solely to respond to your inquiries and understand your service requirements in order to provide accurate solutions or quotations. We do not use your data for marketing, promotions, or any unsolicited communications.'
         },
         {
-          heading: '3. Information Sharing',
+          heading: '4. Information Sharing',
           text: 'We do not sell, rent, or trade your personal information.Your data may be processed by trusted services (such as hosting and chatbot providers) only to support the functionality of our website and services.'
         },
         {
-          heading: '4. Data Security',
+          heading: '5. Data Security',
           text: 'We take reasonable measures, including secure HTTPS encryption, to protect your information during transmission and storage.While we strive to safeguard your data, no system can guarantee complete security.'
         }
       ]
