@@ -65,7 +65,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <nav className="flex flex-col gap-4">
               <a href="#home" onClick={(e) => handleNavClick(e, '#home', true)} className="text-xs font-bold text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors uppercase tracking-widest">Home</a>
               <a href="#about-us" onClick={(e) => handleNavClick(e, '#about-us')} className="text-xs font-bold text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors uppercase tracking-widest">About Us</a>
-              <a href="#what-we-do" onClick={(e) => handleNavClick(e, '#what-we-do')} className="text-xs font-bold text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors uppercase tracking-widest">Our Services</a>
+              <a href="#services" className="text-xs font-bold text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors uppercase tracking-widest">Our Services</a>
+              <a href="#products" className="text-xs font-bold text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors uppercase tracking-widest">Products</a>
               <a href="#work" onClick={(e) => handleNavClick(e, '#work')} className="text-xs font-bold text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors uppercase tracking-widest">Case Studies</a>
             </nav>
           </div>

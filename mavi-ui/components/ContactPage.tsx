@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { apiUrl, SUPPORT_EMAIL } from '../config/api';
+import { identifyVisitor } from '../lib/tracking';
 
 
 
@@ -69,6 +70,12 @@ export const ContactPage: React.FC = () => {
       });
 
       if (response.ok) {
+        identifyVisitor({
+          name: formData.full_name,
+          email: formData.email,
+          phone: `${formData.country_code}${formData.contact_number}`,
+          source: 'contact_form',
+        });
         setPopupMessage(
           "We’ve received your request. Our Sales Team will contact you at your preferred time."
         );

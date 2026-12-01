@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { NewYear2027 } from './components/NewYear2027';
 import { About } from './components/About';
 import { SREPhilosophy } from './components/SREPhilosophy';
 import { ServicesTable } from './components/ServicesTable';
@@ -18,11 +19,18 @@ import { Footer } from './components/Footer';
 import { Chatbot } from './components/Chatbot';
 import { ThemeToggle } from './components/ThemeToggle';
 import Blog from './components/Blog';
+import { ServicesPage } from './components/ServicesPage';
+import { ServiceDetailPage } from './components/ServiceDetailPage';
+import { ProductsPage } from './components/ProductsPage';
+import { AdminVisitors } from './components/AdminVisitors';
+import { ConsentBanner } from './components/ConsentBanner';
+import { trackPageView } from './lib/tracking';
+import type { View } from './lib/views';
 
-type View = 'home' | 'contact' | 'privacy' | 'terms' | 'blog';
 
 const App: React.FC = () => {
   const [view, setView] = useState<View>('home');
+  const [serviceSlug, setServiceSlug] = useState('');
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -37,9 +45,25 @@ const App: React.FC = () => {
       } else if (hash === '#blog' || hash.startsWith('#blog/')) {
         // Keep Blog mounted for #blog, #blog/1, and #blog/2.
         setView('blog');
+      } else if (hash === '#services') {
+        setView('services');
+      } else if (hash.startsWith('#services/')) {
+        setServiceSlug(hash.slice('#services/'.length));
+        setView('service');
+      } else if (hash === '#products') {
+        setView('products');
+      } else if (hash === '#admin') {
+        setView('admin');
       } else {
         setView('home');
       }
+
+      // Pages other than home start at the top.
+      if (hash && hash !== '#home' && !hash.startsWith('#blog/')) {
+        window.scrollTo({ top: 0 });
+      }
+
+      trackPageView();
     };
 
     window.addEventListener('hashchange', handleHashChange);
@@ -59,6 +83,10 @@ const App: React.FC = () => {
       privacy: '#privacy',
       terms: '#terms',
       blog: '#blog',
+      services: '#services',
+      service: window.location.hash,
+      products: '#products',
+      admin: '#admin',
     };
 
     if (window.location.hash !== hashes[newView]) {
@@ -78,6 +106,7 @@ const App: React.FC = () => {
       <main className="flex-grow">
         {view === 'home' ? (
           <>
+            <NewYear2027 onContactClick={() => navigateTo('contact')} />
             <Hero onContactClick={() => navigateTo('contact')} />
             <ClientsSection />
             <About />
@@ -100,6 +129,14 @@ const App: React.FC = () => {
           <ContactPage />
         ) : view === 'blog' ? (
           <Blog />
+        ) : view === 'services' ? (
+          <ServicesPage />
+        ) : view === 'service' ? (
+          <ServiceDetailPage slug={serviceSlug} />
+        ) : view === 'products' ? (
+          <ProductsPage />
+        ) : view === 'admin' ? (
+          <AdminVisitors />
         ) : (
           <LegalPage
             type={view as 'privacy' | 'terms'}
@@ -108,6 +145,7 @@ const App: React.FC = () => {
         )}
       </main>
 
+      <ConsentBanner onPrivacyClick={() => navigateTo('privacy')} />
       <ThemeToggle />
       <Chatbot />
       <Footer onNavigate={navigateTo} />

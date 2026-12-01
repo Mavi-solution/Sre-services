@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { apiUrl, SUPPORT_EMAIL, REQUEST_TIMEOUT_MS } from '../config/api';
+import { identifyVisitor } from '../lib/tracking';
 
 type Message = {
   role: 'user' | 'bot';
@@ -312,6 +313,13 @@ export const Chatbot: React.FC = () => {
       });
 
       if (!response.ok) throw new Error(`Save failed with status ${response.status}`);
+
+      identifyVisitor({
+        name: leadRef.current.name,
+        email: leadRef.current.email,
+        company: leadRef.current.company,
+        source: 'chatbot',
+      });
 
       const firstName = leadRef.current.name.split(' ')[0];
       const company = leadRef.current.company;

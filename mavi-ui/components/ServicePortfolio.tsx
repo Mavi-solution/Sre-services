@@ -17,6 +17,13 @@ interface Offering {
   details: ServiceDetail;
 }
 
+const serviceSlug = (title: string) =>
+  title
+    .toLowerCase()
+    .replace(/&/g, ' ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
 export const ServicePortfolio: React.FC = () => {
   const [selectedService, setSelectedService] = useState<Offering | null>(null);
   const [activeTab, setActiveTab] = useState<'overview' | 'features' | 'benefits'>('overview');
@@ -127,8 +134,7 @@ export const ServicePortfolio: React.FC = () => {
                 <div className="flex flex-col gap-6">
                   <button
                     onClick={() => {
-                      setSelectedService(item);
-                      setActiveTab('overview');
+                      window.location.hash = `#services/${serviceSlug(item.title)}`;
                     }}
                     className="flex items-center gap-2 text-[10px] font-black text-slate-500 uppercase tracking-widest group-hover:text-blue-600 dark:group-hover:text-white transition-colors self-start"
                   >

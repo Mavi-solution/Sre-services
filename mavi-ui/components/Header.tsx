@@ -1,8 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 
+import type { View } from '../lib/views';
+
 interface HeaderProps {
-  currentView: 'home' | 'contact' | 'privacy' | 'terms' | 'blog';
-  onNavigate: (view: 'home' | 'contact' | 'privacy' | 'terms' | 'blog') => void;
+  currentView: View;
+  onNavigate: (view: View) => void;
+}
+
+interface NavLink {
+  name: string;
+  id: string;
+  href: string;
+  view?: View; // set for links that open their own page
 }
 
 export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
@@ -10,13 +19,18 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
   const [activeSection, setActiveSection] = useState('home');
   const scrollSnapRef = useRef<boolean>(false);
 
-  const navLinks = [
+  const navLinks: NavLink[] = [
     { name: 'HOME', id: 'home', href: '#home' },
     { name: 'ABOUT', id: 'about-us', href: '#about-us' },
-    { name: 'SERVICES', id: 'what-we-do', href: '#what-we-do' },
-    { name: 'PRODUCTS', id: 'products', href: '#products' },
+    { name: 'SERVICES', id: 'services-page', href: '#services', view: 'services' },
+    { name: 'PRODUCTS', id: 'products-page', href: '#products', view: 'products' },
     { name: 'CASE STUDIES', id: 'work', href: '#work' },
   ];
+
+  const isLinkActive = (link: NavLink) =>
+    link.view
+      ? currentView === link.view || (link.view === 'services' && currentView === 'service')
+      : currentView === 'home' && activeSection === link.id;
 
   // ScrollSpy Logic
   useEffect(() => {
@@ -28,7 +42,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
     const handleScroll = () => {
       if (scrollSnapRef.current) return;
 
-      const sectionIds = navLinks.map(link => link.id);
+      const sectionIds = navLinks.filter(link => !link.view).map(link => link.id);
       let current = 'home';
 
       for (const id of sectionIds) {
@@ -54,9 +68,16 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
   const handleNavClick = (
     e: React.MouseEvent,
     id: string,
-    href: string
+    href: string,
+    view?: View
   ) => {
     e.preventDefault();
+
+    if (view) {
+      onNavigate(view);
+      setIsMenuOpen(false);
+      return;
+    }
 
     if (currentView !== 'home') {
       onNavigate('home');
@@ -130,16 +151,14 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
             <nav className="flex items-center gap-6 lg:gap-8">
 
               {navLinks.map((link) => {
-                const isActive =
-                  currentView === 'home' &&
-                  activeSection === link.id;
+                const isActive = isLinkActive(link);
 
                 return (
                   <a
                     key={link.name}
                     href={link.href}
                     onClick={(e) =>
-                      handleNavClick(e, link.id, link.href)
+                      handleNavClick(e, link.id, link.href, link.view)
                     }
                     className={`relative py-2 text-[11px] font-black uppercase tracking-[0.2em] transition-colors group ${
                       isActive
@@ -209,11 +228,10 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               key={link.name}
               href={link.href}
               onClick={(e) =>
-                handleNavClick(e, link.id, link.href)
+                handleNavClick(e, link.id, link.href, link.view)
               }
               className={`block text-sm font-bold uppercase tracking-widest transition-colors ${
-                currentView === 'home' &&
-                activeSection === link.id
+                isLinkActive(link)
                   ? 'text-blue-600'
                   : 'text-slate-700 dark:text-slate-300'
               }`}
