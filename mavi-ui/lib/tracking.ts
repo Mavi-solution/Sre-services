@@ -45,6 +45,7 @@ export const getConsent = (): Consent => {
 
 export const setConsent = (value: 'granted' | 'denied') => {
   safeSet(local, CONSENT_KEY, value);
+  (window as any).gtag?.('consent', 'update', { analytics_storage: value });
   if (value === 'granted') trackPageView();
 };
 
