@@ -26,11 +26,16 @@ import { AdminVisitors } from './components/AdminVisitors';
 import { ConsentBanner } from './components/ConsentBanner';
 import { trackPageView } from './lib/tracking';
 import type { View } from './lib/views';
+import { updatePageMeta } from './lib/seo';
 
 
 const App: React.FC = () => {
   const [view, setView] = useState<View>('home');
   const [serviceSlug, setServiceSlug] = useState('');
+
+  useEffect(() => {
+    updatePageMeta(view, serviceSlug);
+  }, [view, serviceSlug]);
 
   useEffect(() => {
     const handleHashChange = () => {
