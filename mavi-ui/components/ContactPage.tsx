@@ -15,6 +15,7 @@ export const ContactPage: React.FC = () => {
     project_details: '',
   });
 
+  const [agreedToPrivacy, setAgreedToPrivacy] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
   const [popupMessage, setPopupMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -58,7 +59,7 @@ export const ContactPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isSubmitting) return;
+    if (isSubmitting || !agreedToPrivacy) return;
 
     setIsSubmitting(true);
 
@@ -90,6 +91,7 @@ export const ContactPage: React.FC = () => {
           preferred_time: '',
           project_details: '',
         });
+        setAgreedToPrivacy(false);
       } else {
         const data = await response.json().catch(() => null);
 
@@ -351,10 +353,34 @@ export const ContactPage: React.FC = () => {
                   required
                 ></textarea>
 
+                {/* Privacy policy acknowledgement */}
+                <label className="flex items-start gap-3 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    name="privacy_consent"
+                    checked={agreedToPrivacy}
+                    onChange={(e) => setAgreedToPrivacy(e.target.checked)}
+                    className="mt-1 w-5 h-5 shrink-0 rounded accent-blue-600 cursor-pointer"
+                    required
+                  />
+                  <span className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    I agree to the{' '}
+                    <a
+                      href="/#privacy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline font-semibold text-slate-900 dark:text-white hover:text-blue-500"
+                    >
+                      Privacy Policy
+                    </a>{' '}
+                    and consent to MaVi Solutions contacting me about my request.
+                  </span>
+                </label>
+
                 <button
                   type="submit"
                   onMouseDown={handleRipple}
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || !agreedToPrivacy}
                   className="relative overflow-hidden w-full py-6 bg-gradient-to-r from-blue-600 to-blue-400 text-white font-black rounded-2xl uppercase tracking-[0.2em] hover:scale-105 transition-all shadow-xl shadow-blue-500/20 mt-4 disabled:opacity-60 disabled:grayscale disabled:hover:scale-100 disabled:cursor-not-allowed"
                 >
                   <span className="relative z-10">
