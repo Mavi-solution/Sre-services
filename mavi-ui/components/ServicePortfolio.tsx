@@ -42,13 +42,24 @@ export const ServicePortfolio: React.FC = () => {
     },
     {
       title: 'Monitoring & Observability',
-      desc: 'Building "single panes of glass" with real-time dashboards, distributed tracing, and intelligent logging.',
+      desc: 'Splunk, SolarWinds and Prometheus/Grafana engineers who set up your monitors, dashboards and alerts.',
       icon: 'fa-eye',
       color: 'green',
       details: {
-        overview: 'We provide full-stack visibility into your systems, enabling you to understand not just IF something is broken, but WHY it happened and HOW it affects users.',
-        features: ['Real-time Custom Dashboards', 'Distributed Request Tracing', 'Centralized Log Aggregation', 'Intelligent Alerting & Anomaly Detection'],
+        overview: 'We provide full-stack visibility into your systems, enabling you to understand not just IF something is broken, but WHY it happened and HOW it affects users. Our observability engineers are experts in Splunk, SolarWinds and Prometheus with Grafana, and can set up your monitors and alerts.',
+        features: ['Monitor & Alert Setup in Splunk, SolarWinds, Prometheus/Grafana', 'Real-time Custom Dashboards', 'Distributed Request Tracing', 'Centralized Log Aggregation', 'Intelligent Alerting & Anomaly Detection'],
         benefits: ['Proactive Issue Detection', 'Complete System Visibility', 'Faster Troubleshooting', 'Enhanced User Experience Insights']
+      }
+    },
+    {
+      title: 'Cybersecurity',
+      desc: 'Two cybersecurity experts and a security architect, with Palo Alto Networks certified engineers protecting your network and cloud.',
+      icon: 'fa-user-shield',
+      color: 'blue',
+      details: {
+        overview: 'Our cybersecurity specialisation is led by two cybersecurity experts and a security architect. Our Palo Alto Networks certified engineers design, deploy and manage next-generation firewalls, and security monitoring runs alongside our SRE practice.',
+        features: ['Security Architecture & Zero-Trust Design', 'Palo Alto Networks Firewall Management', '24/7 Security Monitoring & Triage', 'Vulnerability Management & Hardening'],
+        benefits: ['Specialist Security Skills on Demand', 'Firewalls Run by Certified Engineers', 'Security and Reliability from One Partner', 'Audit-Ready Reporting']
       }
     },
     {

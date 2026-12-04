@@ -62,7 +62,12 @@ const knowledgeBase: { patterns: string[][]; answer: string }[] = [
   {
     patterns: [['mavi ai'], ['what is mavi'], ['who are you'], ['who is mavi']],
     answer:
-      'MaVi is a specialized SRE firm bridging the Chennai-Dubai tech corridor. We treat infrastructure as code and operations as a software problem.',
+      'MaVi is a specialized SRE firm bridging the Chennai-Dubai tech corridor. Our Offshore Development Center is at AGS Colony, 3rd Main Road, East Coast Road, Kottivakkam, Chennai, Tamil Nadu 600041, India.',
+  },
+  {
+    patterns: [['address'], ['office'], ['located'], ['location'], ['where are you'], ['odc']],
+    answer:
+      'Our Offshore Development Center is at AGS Colony, 3rd Main Road, East Coast Road, Kottivakkam, Chennai, Tamil Nadu 600041, India.',
   },
   {
     patterns: [['multi cloud'], ['multi-cloud'], ['multiple cloud'], ['aws', 'azure']],
@@ -75,14 +80,14 @@ const knowledgeBase: { patterns: string[][]; answer: string }[] = [
       'We hit 99.99% uptime with proactive monitoring, redundancy, Error Budgets, and AIOps — if your system drifts from a healthy state, MaVi agents trigger self-healing protocols.',
   },
   {
-    patterns: [['monitoring'], ['observability'], ['alerting'], ['prometheus'], ['grafana'], ['dashboard']],
+    patterns: [['monitoring'], ['observability'], ['alerting'], ['alerts'], ['prometheus'], ['grafana'], ['splunk'], ['solarwinds'], ['dashboard']],
     answer:
-      'We set up full-stack observability — metrics, logs, traces, and alerting with tools like Prometheus, Grafana, Datadog, and CloudWatch — so issues surface before your users notice.',
+      'Our observability engineers are experts in Splunk, SolarWinds and Prometheus/Grafana, and can set up your monitors, dashboards and alerts — so issues surface before your users notice.',
   },
   {
-    patterns: [['security'], ['compliance'], ['soc 2'], ['soc2'], ['iso 27001']],
+    patterns: [['security'], ['cyber'], ['palo alto'], ['firewall'], ['compliance'], ['soc 2'], ['soc2'], ['iso 27001']],
     answer:
-      'We harden infrastructure with least-privilege IAM, secrets management, encrypted networking, and audit trails, aligning with SOC 2 and ISO 27001 practices.',
+      'Our cybersecurity team has two cybersecurity experts and a security architect, and our engineers are Palo Alto Networks certified. We design security architecture, manage firewalls and monitor security events, aligned with SOC 2 and ISO 27001 practices.',
   },
   {
     patterns: [['migrate'], ['migration'], ['move to'], ['re-platform']],

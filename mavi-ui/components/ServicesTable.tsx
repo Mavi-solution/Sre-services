@@ -6,7 +6,7 @@ export const ServicesTable: React.FC = () => {
     {
       category: 'IT Infrastructure Monitoring',
       details: '24×7 server uptime checks, CPU/memory alerts, disk usage, network monitoring.',
-      stack: 'Prometheus, Grafana, Zabbix',
+      stack: 'Splunk, SolarWinds, Prometheus, Grafana',
       icon: 'fa-server'
     },
     {
@@ -32,6 +32,12 @@ export const ServicesTable: React.FC = () => {
       details: 'Proactive incident management, observability dashboards, and on-call rotation.',
       stack: 'Kubernetes, Terraform, Ansible',
       icon: 'fa-microchip'
+    },
+    {
+      category: 'Cybersecurity',
+      details: 'Security architecture, firewall management, security monitoring and vulnerability management.',
+      stack: 'Palo Alto Networks (certified), SIEM, Splunk',
+      icon: 'fa-user-shield'
     },
     {
       category: 'Offshore Development Center',

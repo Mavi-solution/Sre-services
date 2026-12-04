@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { ODC_ADDRESS_LINES, ODC_MAP_URL } from '../config/company';
 
 interface FooterProps {
   onNavigate: (view: 'home' | 'contact' | 'privacy' | 'terms') => void;
@@ -78,6 +79,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')} className="text-xs font-bold text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors uppercase tracking-widest">Contact Us</a>
               <a href="mailto:support@mavisolution.com" className="text-xs font-bold text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors uppercase tracking-widest">Support</a>
             </nav>
+            <a
+              href={ODC_MAP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 flex items-start gap-3 text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            >
+              <i className="fa-solid fa-location-dot mt-1"></i>
+              <address className="not-italic text-xs leading-relaxed">
+                <span className="block font-black uppercase tracking-widest text-[10px] mb-1">Offshore Development Center</span>
+                {ODC_ADDRESS_LINES.map((line) => (
+                  <span key={line} className="block">{line}</span>
+                ))}
+              </address>
+            </a>
           </div>
 
           {/* Column 4: Social / LinkedIn */}

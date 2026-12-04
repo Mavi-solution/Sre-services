@@ -21,6 +21,8 @@ export const TechStack: React.FC = () => {
     {
       label: 'Monitoring & Observability',
       tools: [
+        { name: 'Splunk', icon: 'fa-solid fa-magnifying-glass-chart', color: 'text-green-400' },
+        { name: 'SolarWinds', icon: 'fa-solid fa-sun', color: 'text-amber-400' },
         { name: 'Prometheus', icon: 'fa-solid fa-fire-flame-curved', color: 'text-orange-500' },
         { name: 'Grafana', icon: 'fa-solid fa-chart-line', color: 'text-orange-300' },
         { name: 'Datadog', icon: 'fa-solid fa-dog', color: 'text-purple-400' }

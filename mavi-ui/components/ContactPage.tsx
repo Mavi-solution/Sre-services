@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { apiUrl, SUPPORT_EMAIL } from '../config/api';
 import { identifyVisitor } from '../lib/tracking';
+import { ODC_ADDRESS_LINES, ODC_MAP_URL } from '../config/company';
 
 
 
@@ -248,6 +249,27 @@ export const ContactPage: React.FC = () => {
                     </span>
                   </div>
                 </a>
+
+                <a
+                  href={ODC_MAP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-6 p-6 glass-card border border-slate-200 dark:border-white/5 rounded-3xl hover:border-green-500/30 transition-all group"
+                >
+                  <div className="w-14 h-14 shrink-0 bg-green-500/10 rounded-2xl flex items-center justify-center text-green-500 group-hover:bg-green-500 group-hover:text-white transition-all">
+                    <i className="fa-solid fa-location-dot text-xl"></i>
+                  </div>
+                  <address className="not-italic">
+                    <span className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest block mb-1">
+                      Offshore Development Center
+                    </span>
+                    {ODC_ADDRESS_LINES.map((line) => (
+                      <span key={line} className="block text-slate-900 dark:text-white font-bold text-sm leading-snug">
+                        {line}
+                      </span>
+                    ))}
+                  </address>
+                </a>
               </div>
             </div>
 
@@ -328,6 +350,9 @@ export const ContactPage: React.FC = () => {
                     <option>SRE Managed Services</option>
                     <option>Cloud Infrastructure Setup</option>
                     <option>Performance Audit</option>
+                    <option>Cybersecurity / Palo Alto Firewalls</option>
+                    <option>Monitoring & Alerting Setup (Splunk, SolarWinds, Prometheus/Grafana)</option>
+                    <option>Offshore Development Center</option>
                     <option>Web Development</option>
                     <option>Other Technical Support</option>
                   </select>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { getService, services } from '../data/services';
+import { ODC_ADDRESS_LINES, ODC_MAP_URL } from '../config/company';
 
 interface ServiceDetailPageProps {
   slug: string;
@@ -134,6 +135,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug }) =>
 
         {isOdc && <EngagementModels />}
 
+        {isOdc && <OdcLocation />}
+
         {/* Process */}
         <section className="py-14">
           <SectionTitle label="How It Works" title="Our process" />
@@ -255,6 +258,36 @@ const SectionTitle: React.FC<{ label: string; title: string }> = ({ label, title
     <h2 className="text-[10px] font-black text-blue-600 dark:text-blue-400 uppercase tracking-[0.4em] mb-3">{label}</h2>
     <p className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white tracking-tight">{title}</p>
   </div>
+);
+
+// Where the ODC team works from.
+const OdcLocation: React.FC = () => (
+  <section className="py-14">
+    <SectionTitle label="Our ODC" title="Where your offshore team works" />
+    <div className="rounded-3xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-8">
+      <div className="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-[#42E695]/20 to-[#2E7CF6]/20 flex items-center justify-center">
+        <i className="fa-solid fa-location-dot text-2xl text-[#2E7CF6] dark:text-[#42E695]"></i>
+      </div>
+      <address className="not-italic flex-grow">
+        <span className="block text-[10px] font-black uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400 mb-2">
+          MaVi Offshore Development Center · Chennai, India
+        </span>
+        {ODC_ADDRESS_LINES.map((line) => (
+          <span key={line} className="block text-lg font-bold text-slate-900 dark:text-white">
+            {line}
+          </span>
+        ))}
+      </address>
+      <a
+        href={ODC_MAP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-200 dark:border-white/10 text-sm font-black text-slate-700 dark:text-slate-200 hover:border-blue-500/40 hover:text-blue-600 dark:hover:text-white transition-colors"
+      >
+        <i className="fa-solid fa-map-location-dot"></i> View on map
+      </a>
+    </div>
+  </section>
 );
 
 // 24-hour follow-the-sun visual for the ODC page.
